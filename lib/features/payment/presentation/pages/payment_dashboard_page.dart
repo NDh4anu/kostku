@@ -5,6 +5,7 @@ import 'package:kostku/core/utils/currency_utils.dart';
 import 'package:kostku/features/payment/providers/payment_provider.dart';
 import 'package:kostku/features/payment/presentation/pages/add_payment_page.dart';
 import 'package:kostku/features/payment/presentation/pages/payment_detail_page.dart';
+import 'package:kostku/features/payment/services/payment_export_service.dart';
 
 class PaymentDashboardPage extends ConsumerWidget {
   const PaymentDashboardPage({super.key});
@@ -19,6 +20,38 @@ class PaymentDashboardPage extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Payment & Analytics'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.download),
+            onPressed: () async {
+              final payments = ref.read(paymentNotifierProvider).value;
+              if (payments != null && payments.isNotEmpty) {
+                try {
+                  await PaymentExportService.exportToCSV(payments);
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Laporan berhasil diexport ke CSV'),
+                        backgroundColor: Colors.green,
+                      ),
+                    );
+                  }
+                } catch (e) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Gagal export laporan: $e'),
+                        backgroundColor: Colors.red,
+                      ),
+                    );
+                  }
+                }
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Tidak ada data untuk diexport')),
+                );
+              }
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.assessment),
             onPressed: () {
