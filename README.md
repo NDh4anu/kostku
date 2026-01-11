@@ -2,6 +2,25 @@
 
 Aplikasi mobile dan web untuk mengelola properti kost secara digital. Dirancang untuk memudahkan pemilik kost dalam mengelola kamar, penyewa, pembayaran, dan laporan keuangan.
 
+## Demo Aplikasi
+
+### Video Demo & Download
+| [Video Demo (YouTube)](https://youtu.be/EABOicJcVB8) | [Download APK](https://drive.google.com/file/d/1AK3F_jUTKIv7JBzbVZRyDBhLPZ3AQwMW/view?usp=sharing) |
+|:---:|:---:|
+
+### Screenshots
+| Login | Dashboard | Properti |
+|:---:|:---:|:---:|
+| <img src="assets/images/screenshots/auth.png" width="200" /> | <img src="assets/images/screenshots/dashboard.png" width="200" /> | <img src="assets/images/screenshots/property.png" width="200" /> |
+
+| Tambah Kamar | Detail Kamar | Edit Kamar |
+|:---:|:---:|:---:|
+| <img src="assets/images/screenshots/tambah-kamar.png" width="200" /> | <img src="assets/images/screenshots/detail-kamar.png" width="200" /> | <img src="assets/images/screenshots/edit-kamar.png" width="200" /> |
+
+| Tambah Penyewa | Pembayaran | Analitik |
+|:---:|:---:|:---:|
+| <img src="assets/images/screenshots/tambah-penyewa.png" width="200" /> | <img src="assets/images/screenshots/payment.png" width="200" /> | <img src="assets/images/screenshots/analytics.png" width="200" /> |
+
 ## Tentang Aplikasi
 
 KostKu adalah aplikasi manajemen kost yang menyediakan solusi lengkap untuk operasional harian pengelolaan rumah kost. Aplikasi ini membantu pemilik kost memantau properti, mencatat penyewa, melacak pembayaran, dan menghasilkan laporan.
@@ -60,7 +79,7 @@ KostKu adalah aplikasi manajemen kost yang menyediakan solusi lengkap untuk oper
 - Pembuatan PDF: PDF 3.11.1, Printing 5.13.3
 - Tambahan: Google Fonts, URL Launcher, File Picker, Share Plus
 
-## Skema Database
+## Skema Database 
 
 **Tabel Rooms**
 - id, number, type, price, status, facilities, description, photo_url, created_at
@@ -180,7 +199,3 @@ flutter run -d ios
 - Semua data disimpan secara lokal menggunakan SQLite
 - Tidak ada sinkronisasi cloud (saat ini)
 - Data pengguna tetap berada di perangkat
-
-## Developer
-
-Dibuat dengan Flutter
